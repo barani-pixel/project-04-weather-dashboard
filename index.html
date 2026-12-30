@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="description" content="A live weather dashboard with current conditions and forecasts.">
+  <title>Atmos — Weather dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="Atmos home"><span class="brand-mark">a</span><span>atmos</span></a>
+      <p class="nav-label">MENU</p>
+      <nav class="nav-list">
+        <a class="nav-item is-active" href="#overview" data-view="overview" aria-current="page"><span class="nav-icon">⌂</span><span>Overview</span></a>
+        <a class="nav-item" href="#locations" data-view="locations"><span class="nav-icon">⌖</span><span>Locations</span></a>
+        <a class="nav-item" href="#weather" data-view="weather"><span class="nav-icon">◉</span><span>Conditions</span></a>
+        <a class="nav-item" href="#analytics" data-view="analytics"><span class="nav-icon">⌁</span><span>Analytics</span></a>
+      </nav>
+      <div class="sidebar-bottom"><a class="nav-item" href="#forecast" data-view="forecast"><span class="nav-icon">▦</span><span>Forecast</span></a><span class="sidebar-foot">ATMOS WEATHER</span></div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="crumb"><strong id="top-location">Loading location</strong><span id="top-date"></span></div></header>
+      <div class="dashboard-wrap">
+        <section class="welcome-row"><div><p class="eyebrow">LOCAL DATE · <span id="today-date">YOUR LOCAL FORECAST</span></p><h1 id="view-title">Overview</h1><p class="subtitle">A little more clarity for whatever’s ahead.</p></div>
+          <form class="search" id="search" role="search"><span class="search-icon">⌕</span><label class="sr-only" for="city-search">Search a city</label><input id="city-search" type="search" autocomplete="off" placeholder="Search city or place…"><button type="submit" aria-label="Search">↵</button><div class="suggestions" id="suggestions" role="listbox" hidden></div></form>
+        </section>
+        <p class="status-message" id="status-message" role="status" aria-live="polite">Loading weather…</p>
+        <section class="hero-card" id="conditions" aria-label="Current weather"><div class="hero-shade"></div><div class="hero-top"><div><span class="location-pin">⌖</span><span id="hero-location">Finding your location</span><span class="country-tag" id="hero-country"></span></div><span class="updated">UPDATED JUST NOW</span></div><div class="hero-weather"><p class="condition" id="current-condition">Current conditions</p><div class="temperature-line"><span id="current-temp">--</span><span class="degree">°</span></div><p class="feels-like">Feels like <strong id="feels-like">--°</strong><span class="separator">·</span><span id="current-description">Fetching live forecast</span></p></div><div class="hero-bottom"><div class="sun-icon" id="current-icon" aria-hidden="true">☀</div><div class="hero-detail"><span>HIGH / LOW</span><strong><b id="high-temp">--°</b><i>/</i><b id="low-temp">--°</b></strong></div><div class="hero-detail"><span>PRECIPITATION</span><strong id="precipitation">--%</strong></div><div class="hero-detail"><span>LOCAL TIME</span><strong id="local-time">--:--</strong></div></div></section>
+
+        <div class="section-heading"><div><p class="eyebrow">RIGHT NOW</p><h2>Live conditions</h2></div><span class="unit-label">METRIC <span>°C · KM/H</span></span></div>
+        <section class="conditions-grid">
+          <article class="panel trend-panel" id="trend"><div class="panel-heading"><div><span class="panel-icon blue">⌁</span><h3>Temperature trend</h3></div><span class="panel-meta">NEXT 24 HOURS</span></div><div class="chart-summary"><strong id="trend-range">--° <i>→</i> --°</strong><span>Hourly outlook</span></div><div class="chart-wrap"><svg id="temperature-chart" viewBox="0 0 600 145" role="img" aria-label="Hourly temperature chart"><g class="chart-grid"><path d="M0 20H600M0 65H600M0 110H600"/></g><path class="chart-area" d="M0 110 L600 110 V145 H0Z"/><path class="chart-line" d="M0 80 L100 60 L200 75 L300 35 L400 55 L500 25 L600 45"/></svg><div class="chart-labels" id="chart-labels"></div></div></article>
+          <article class="panel stat-card humidity-card"><div class="panel-heading"><div><span class="panel-icon cyan">◌</span><h3>Humidity</h3></div><span class="panel-menu">···</span></div><div class="stat-main"><strong id="humidity">--<small>%</small></strong><span id="humidity-note">Relative humidity</span></div><div class="meter"><i id="humidity-meter"></i></div><div class="stat-foot"><span>Comfort range</span><b>40–60%</b></div></article>
+          <article class="panel stat-card wind-card"><div class="panel-heading"><div><span class="panel-icon orange">↗</span><h3>Wind speed</h3></div><span class="panel-menu">···</span></div><div class="stat-main"><strong id="wind-speed">--<small> km/h</small></strong><span>From <b id="wind-direction">--</b></span></div><div class="wind-line"><span class="wind-dot"></span><span></span><span class="wind-arrow" id="wind-arrow">➤</span></div><div class="stat-foot"><span>Wind gusts</span><b id="wind-gusts">-- km/h</b></div></article>
+          <article class="panel stat-card pressure-card"><div class="panel-heading"><div><span class="panel-icon violet">◉</span><h3>Pressure</h3></div><span class="panel-menu">···</span></div><div class="stat-main"><strong id="pressure">--<small> hPa</small></strong><span id="pressure-note">Atmospheric pressure</span></div><div class="pressure-scale"><span>LOW</span><div><i></i><b id="pressure-indicator"></b></div><span>HIGH</span></div><div class="stat-foot"><span>Sea-level reading</span><b>hPa</b></div></article>
+        </section>
+
+        <div class="forecast-grid"><section class="panel hourly-panel"><div class="panel-heading"><div><span class="panel-icon amber">◷</span><h3>Hourly forecast</h3></div><span class="panel-meta">NEXT 12 HOURS</span></div><div class="hourly-list" id="hourly-list"></div></section>
+          <section class="panel week-panel"><div class="panel-heading"><div><span class="panel-icon blue">▦</span><h3>5-day forecast</h3></div><span class="panel-meta">THIS WEEK</span></div><div class="week-list" id="week-list"></div></section></div>
+        <div class="lower-grid"><section class="panel recent-panel"><div class="panel-heading"><div><span class="panel-icon rose">⌖</span><h3>Recently searched</h3></div><span class="panel-meta">YOUR PLACES</span></div><div class="recent-list" id="recent-list"><p class="empty-note">Your searched places will appear here.</p></div></section>
+          <section class="panel wind-map-panel"><div class="panel-heading"><div><span class="panel-icon cyan">⌖</span><h3>Wind conditions</h3></div><span class="panel-meta">LOCAL FLOW</span></div><div class="wind-map"><div class="map-contours" aria-hidden="true"></div><div class="compass"><span>N</span><i id="compass-needle"></i><b id="map-wind-speed">--</b><small>KM/H</small></div><span class="map-label map-label-one">N</span><span class="map-label map-label-two">E</span><span class="map-label map-label-three">S</span><span class="map-label map-label-four">W</span><span class="map-caption" id="map-wind-caption">Waiting for local wind data</span></div></section></div>
+        <footer class="footer"><span>Atmos Weather</span><span>Weather data by Open-Meteo</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
